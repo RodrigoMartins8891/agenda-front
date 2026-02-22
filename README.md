@@ -1,74 +1,49 @@
-# React + TypeScript + Vite
+📘 README — FRONTEND (React)
+# Agenda Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interface web do sistema de agendamento médico.
 
-Currently, two official plugins are available:
+Aplicação desenvolvida em React consumindo uma API protegida com autenticação JWT.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Funcionalidades
 
-## React Compiler
+- Login com autenticação JWT
+- Dashboard com visão geral de atendimentos
+- Listagem de consultas do usuário
+- Criação de nova consulta
+- Edição e exclusão
+- Logout automático ao expirar token
+- Loading global e feedback visual
+- Rotas protegidas
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## 🧠 Arquitetura
 
-## Expanding the ESLint configuration
+O frontend foi estruturado em camadas:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- pages → telas da aplicação
+- components → layout, sidebar, loader, etc
+- services → integração com API
+- context → controle global de UI (loading + mensagens)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Toda comunicação com o backend passa pelo Axios com interceptors globais.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🛠 Tecnologias
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- React
+- React Router
+- Axios
+- TailwindCSS
+- JWT
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## ▶️ Como rodar o projeto
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm install
+npm run dev
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-"# agenda-front" 
+A aplicação espera que a API esteja rodando em:
+
+http://localhost:5000
+🎯 Objetivo do projeto
+
+Este projeto foi desenvolvido para praticar construção de aplicações completas com integração real entre frontend e backend, simulando um sistema corporativo.
